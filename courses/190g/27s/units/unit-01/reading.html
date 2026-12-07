@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 01 Reading: Seeing Past the Marketing | CICS 190G Spring 2027 | Tim Richards</title>
+<meta name="description" content="CICS 190G Spring 2027, Unit 01 Reading: Seeing Past the Marketing.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/style.css?v=10">
+<link rel="stylesheet" href="../../../../../assets/css/units.css?v=1">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../../../index.html">Tim Richards</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="../../../../../index.html#about">About</a></li>
+        <li><a href="../../../../../index.html#teaching" aria-current="page">Teaching</a></li>
+        <li><a href="../../../../../index.html#awards">Awards</a></li>
+        <li><a href="../../../../../index.html#research">Research Projects</a></li>
+        <li><a href="../../../../../writings.html">Writings</a></li>
+        <li><a href="../../../../../tools.html">Tools</a></li>
+        <li><a href="../../../../../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <article class="course">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><a href="../../index.html">CICS 190G course page</a></p>
+        <h1>Unit 01 Reading: Seeing Past the Marketing</h1>
+        <p class="byline">CICS 190G · Spring 2027 · Week 1 · Reading</p>
+      </div>
+    </div>
+
+    <div class="wrap prose">
+<div class="draft-banner"><strong>Draft for review.</strong> Not linked from anywhere on this site and not yet published to students.</div>
+<div class="ai-statement">
+<p><em>AI was a thought partner and initial drafter of material. The ideas, thoughts, and direction are those of the instructor, reviewed line by line before publishing to students.</em></p>
+</div>
+<div class="unit-nav">
+<p><a href="index.html">This week</a> · <strong>Reading</strong> · <a href="lab-1.html">Lab 1</a> | <a href="../unit-02/index.html">Unit 02: Prompting as a Discipline →</a></p>
+</div>
+<h3 id="learning-objectives">Learning Objectives</h3>
+<p>By the end of this unit you should be able to do each of these, not just recognize them. The Exercise, the Home Exercise and Lab 1 check most of them directly.</p>
+<ol type="1">
+<li>Tell an accurate claim about AI from an overstated or a wrong one by asking what was measured, compared with whom, and who says so. <span class="r2">(R2)</span></li>
+<li>Describe the pattern of past AI hype: each wave was oversold, and each still left something useful.</li>
+<li>Describe each of this course’s tools: who runs it, which model it uses, where your prompts go, and its limits.</li>
+<li>Run the same prompt twice under fixed settings, and say whether the outputs differ and why. <span class="r2">(R2)</span></li>
+<li>State a working definition of “understanding” and test it against a calculator, a chess program and a chatbot.</li>
+<li>Explain the Chinese Room argument and one reply to it.</li>
+</ol>
+<p><span class="r2">(R2)</span> marks the objectives that count toward the course’s R2 (Analytic Reasoning) requirement.</p>
+<h3 id="introduction">Introduction</h3>
+<p>You have heard a great deal about AI already, much of it from people selling it, and some from people afraid of it. This course starts somewhere else: with evidence. Over 14 weeks you will run these systems, measure what they do, document where they fail, and decide for yourself what they are good for. This first unit sets up the habits the rest of the course depends on.</p>
+<p>The unit has three parts. First, a short history: this is not the first time a computer was going to change everything, and the earlier waves teach you how to read the current one. Second, a method for reading any claim about AI: what was measured, compared with whom, and who says so. Third, a question you will argue about all semester: when a machine produces the right answer, does it understand anything?</p>
+<div class="callout judgment">
+<p><strong>Calibration, not cynicism.</strong> The goal is not to distrust everything said about AI. Some of the boldest claims of the last few years turned out to be true. The goal is to match your confidence to the evidence, claim by claim, so you can tell which is which.</p>
+</div>
+<h3 id="before-you-start">Before You Start</h3>
+<ol type="1">
+<li><strong>Sign in to the UMass AI portal</strong> with your NetID, and open the course workbench from the Canvas page. Lab 1 uses both, so make sure both work on the device you bring to class. A laptop, an iPad or a phone all work.</li>
+<li><strong>Read the syllabus section on AI use.</strong> You may use AI tools in this course, and you must disclose every use. For Labs and the Portfolio, the model interactions are the work.</li>
+<li><strong>Use the shared service fairly.</strong> The workbench’s models run on shared university computers, paid for by the college. Each run has a cap on its length and on how many runs you can make a minute. Do not script it, share your sign-in, or run long jobs unrelated to the course. If something breaks, tell the instructor rather than retrying a hundred times.</li>
+</ol>
+<h3 id="references">References</h3>
+<ul>
+<li>Ewen Callaway, <a href="https://doi.org/10.1038/d41586-020-03348-4">“‘It will change everything’: DeepMind’s AI makes gigantic leap in solving protein structures”</a>, <em>Nature</em>, November 30, 2020.</li>
+<li>Eric Martínez, <a href="https://doi.org/10.1007/s10506-024-09396-9">“Re-evaluating GPT-4’s bar exam performance”</a>, <em>Artificial Intelligence and Law</em> (2024).</li>
+<li>Miriam Fauzia, <a href="https://techxplore.com/news/2021-07-fact-facebook-didnt-chatbots-language.html">“Fact check: Facebook didn’t pull the plug on two chatbots because they created a language”</a>, <em>USA Today</em>, July 28, 2021.</li>
+<li>David Cole, <a href="https://plato.stanford.edu/entries/chinese-room/">“The Chinese Room Argument”</a>, <em>Stanford Encyclopedia of Philosophy</em>. Sections 1 to 4 are the clearest short account of Searle’s argument and the replies to it.</li>
+<li>John Searle, “Minds, Brains, and Programs,” <em>Behavioral and Brain Sciences</em> 3, no. 3 (1980). The original; optional, and the first Dialogue 1 reading.</li>
+</ul>
+<h3 id="notes">Notes</h3>
+<p>The Notes build three habits: reading the current wave against the earlier ones, asking three questions of any claim, and asking what “understanding” could mean for a machine.</p>
+<h4 id="this-has-happened-before">This has happened before</h4>
+<p>Computers have been about to think for nearly 70 years. Each wave promised too much, was followed by a slump in funding and interest (an “AI winter”), and still left something that worked.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>The claim</th>
+<th>What happened</th>
+<th>What it left</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1956</td>
+<td>The Dartmouth summer workshop proposed that “a significant advance” on machine intelligence could be made by a small group in one summer</td>
+<td>It was not; the problems took decades</td>
+<td>The field itself, and its name</td>
+</tr>
+<tr class="even">
+<td>1958</td>
+<td>The <em>New York Times</em> reported that the Navy expected its Perceptron to “walk, talk, see, write, reproduce itself and be conscious of its existence”</td>
+<td>It learned to sort simple shapes</td>
+<td>The idea of a machine that learns its own weights, the ancestor of today’s networks</td>
+</tr>
+<tr class="odd">
+<td>1966</td>
+<td>ELIZA, a short script that turned your sentences into questions, had users confiding in it as if it were a therapist</td>
+<td>Its author, Joseph Weizenbaum, spent years warning how quickly people credit a machine with understanding</td>
+<td>That warning, which this course takes seriously</td>
+</tr>
+<tr class="even">
+<td>1970s to 1990s</td>
+<td>Two booms in funding, the second around “expert systems” built from hand-written rules</td>
+<td>Two winters: funding cut in the 1970s and again in the late 1980s when the systems proved brittle</td>
+<td>Rule-based software still used in tax preparation, scheduling and configuration</td>
+</tr>
+<tr class="odd">
+<td>1997</td>
+<td>IBM’s Deep Blue beat chess champion Garry Kasparov; headlines asked whether machines could now think</td>
+<td>It played chess, and only chess</td>
+<td>Search methods still used in game programs</td>
+</tr>
+<tr class="even">
+<td>2012 to now</td>
+<td>Deep learning, then (from November 2022) chatbots built on large language models</td>
+<td>Still being written. You are in it</td>
+<td>You will judge that for yourself</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern is not “it was all hype”. Each wave also produced something real. The useful habit is to separate the two, claim by claim.</p>
+<h4 id="three-questions-for-any-claim">Three questions for any claim</h4>
+<p>When you read that an AI system “beats doctors”, “passes the bar” or “understands” something, ask:</p>
+<ol type="1">
+<li><strong>What was measured?</strong> A test, a benchmark, a demonstration? On which questions, under which conditions, and who chose them?</li>
+<li><strong>Compared with whom?</strong> “Top 10%” of which group? Experts, students, people taking the test for the third time?</li>
+<li><strong>Who says so?</strong> The company selling the system, an independent researcher, a peer-reviewed study, a news story about a blog post about a study?</li>
+</ol>
+<p>The 2020 protein-structure headline passes all three. It was measured in CASP, a blind contest where teams predict protein shapes that experiments have solved but not yet published. It was compared with every other team’s predictions and with the experimental shapes. And independent assessors, not DeepMind, scored it. In 2024 its developers shared the Nobel Prize in Chemistry.</p>
+<p>The 2017 story that Facebook “pulled the plug” on chatbots that “invented their own language” fails all three. Nothing was measured: two negotiation programs drifted into a shorthand, and researchers redirected them to plain English. A 2021 <em>USA Today</em> fact-check rated the claim partly false.</p>
+<h4 id="what-would-it-mean-to-understand">What would it mean to understand?</h4>
+<p>In 1950 Alan Turing proposed replacing “Can machines think?” with a test of behavior: if a machine’s written answers cannot be told from a person’s, treat it as thinking. That test has a problem you already know about. A calculator gives the right answer to every arithmetic question you ask it, and nobody says it understands arithmetic.</p>
+<p>In 1980 the philosopher John Searle made the problem sharper with a thought experiment, the <strong>Chinese Room</strong>. A person who reads no Chinese sits in a room with a huge rule book. Notes in Chinese come in through a slot. The person looks up the symbols, follows the rules, and passes back notes in Chinese. To people outside, the answers are perfect. Searle’s point: the person inside understands nothing, so producing the right symbols by following rules, which is all a computer program does, cannot be enough for understanding.</p>
+<p>The best-known answer is the <strong>systems reply</strong>: the person does not understand Chinese, but the whole system (person, rule book and room together) might. Searle replied that the person could memorize the rule book and still understand nothing. Philosophers still argue about whether that reply works.</p>
+<p>A modern chatbot sits somewhere between the calculator and the person, and where exactly is the course’s first Dialogue question: <strong>does producing correct output require understanding anything?</strong> You do not have to answer it yet. Start collecting evidence: by Week 5 you will have watched a model spell “strawberry” correctly and miscount its letters, and you will have computed one step of how a model reads a sentence, by hand.</p>
+<div class="callout failure">
+<p><strong>Misconceptions to name.</strong> “The model told me which model it is, so that settles it”: models often misreport what they are, and Lab 1 tests this. “A high benchmark score means the system is intelligent”: a score tells you how a system did on that test’s questions, under those conditions, compared with that group, and nothing more.</p>
+</div>
+<h3 id="exercise">Exercise</h3>
+<p><strong>Task:</strong> Take apart one famous claim with the three questions. About 20 minutes, on paper or in a notes app.</p>
+<p>In March 2023, OpenAI’s report on GPT-4 said the model scored “around the top 10% of test takers” on a simulated bar exam, the test lawyers take to be licensed. Headlines followed: “GPT-4 aces the bar exam.” In 2024 Eric Martínez, then a researcher at MIT, re-checked the figure in the journal <em>Artificial Intelligence and Law</em>. He found:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compared with</th>
+<th>GPT-4’s percentile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>February takers in Illinois (the group behind the “top 10%” figure; mostly people retaking the exam)</td>
+<td>about 90th</td>
+</tr>
+<tr class="even">
+<td>July takers (mostly first-time takers)</td>
+<td>below 69th overall; about 48th on the essays</td>
+</tr>
+<tr class="odd">
+<td>First-time takers</td>
+<td>about 62nd overall; about 42nd on the essays</td>
+</tr>
+<tr class="even">
+<td>People who passed the exam</td>
+<td>about 48th overall; about 15th on the essays</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li><strong>What was measured?</strong> Name the test and the part of it where GPT-4 did worst.</li>
+<li><strong>Compared with whom?</strong> Why does the February group make GPT-4 look better than the July group?</li>
+<li><strong>Who says so?</strong> Who made the original claim, and who re-checked it?</li>
+<li>Write a one-sentence headline that is accurate. It may be less exciting.</li>
+</ol>
+<details class="selfcheck">
+<summary>
+Check yourself: you’ll know it works when…
+</summary>
+<p>your answer to question 2 says that February takers are mostly people who failed before, so beating them is easier than beating first-time takers; your answer to question 3 names OpenAI’s own report and an independent journal article; and your headline still says GPT-4 passed, because it did, with a score well short of the top 10% of those who pass.</p>
+</details>
+<p>Two slips worth avoiding:</p>
+<ul>
+<li><strong>Overcorrecting.</strong> The claim was overstated, not false. GPT-4 did pass. “GPT-4 can’t pass the bar” is as wrong as “GPT-4 aces it.”</li>
+<li><strong>Treating a percentile as a grade.</strong> The 48th percentile among people who passed is still a passing score; it means about half of those who passed did better.</li>
+</ul>
+<h3 id="real-world">Real World</h3>
+<p>The three questions work on more than headlines. Try them on the AI tool you use most, before Lab 1 asks you to do the same for the course’s tools.</p>
+<ul>
+<li><strong>What does it run on?</strong> Most chat apps name their model somewhere in the settings or the help pages. Many do not, or name it vaguely.</li>
+<li><strong>Where do your prompts go?</strong> Look for the privacy or data page. Does the company keep your chats? For how long? Can they be used to train future models, and can you turn that off?</li>
+<li><strong>Who says so?</strong> The company’s own page is a claim, not evidence. Notice which answers you could check and which you have to take on trust.</li>
+</ul>
+<p>Most people never look. After this week you will know where to find these answers, and how often they are missing.</p>
+<h3 id="home-exercise">Home Exercise</h3>
+<p><strong>Task:</strong> Test your own definition of understanding. About 25 minutes.</p>
+<ol type="1">
+<li>Write one sentence that says what it means to understand something. Keep it.</li>
+<li>Apply your definition to three machines, and fill in the table:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Machine</th>
+<th>Does it give correct output?</th>
+<th>Does it understand, by your definition?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A calculator doing long division</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>A chess program that beats every human</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>A chatbot explaining photosynthesis</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>If your definition says the calculator understands division, or says the chatbot cannot understand anything no matter what it does, revise the definition and say what you changed.</li>
+</ol>
+<details class="selfcheck">
+<summary>
+Check yourself: you’ll know it works when…
+</summary>
+<p>your definition gives different answers for at least two of the three machines, and you can say what in the definition makes the difference. There is no single right definition; Dialogue 1 asks you to defend yours.</p>
+</details>
+<h3 id="looking-ahead">Looking Ahead</h3>
+<p>Friday’s Lab 1 turns the three questions on the course itself: you will audit the workbench and the UMass AI portal, find out which models they run and where your prompts go, and run five short tests on each. Unit 02 asks why the same request, worded differently, gets such different answers. The Dialogue 1 readings are on Canvas now; the paper is due in Week 5.</p>
+<h3 id="reference">Reference</h3>
+<h4 id="three-questions-for-any-claim-1">Three questions for any claim</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Ask</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What was measured?</td>
+<td>Which test or task, which questions, which conditions, chosen by whom</td>
+</tr>
+<tr class="even">
+<td>Compared with whom?</td>
+<td>Which group of people or systems, and is that the group the headline implies</td>
+</tr>
+<tr class="odd">
+<td>Who says so?</td>
+<td>The seller, an independent researcher, a peer-reviewed study, or a report of a report</td>
+</tr>
+</tbody>
+</table>
+<h4 id="words-to-know">Words to know</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Benchmark</td>
+<td>A fixed set of test questions used to score and compare AI systems</td>
+</tr>
+<tr class="even">
+<td>Percentile</td>
+<td>The share of a comparison group scoring below you; the 48th percentile beats 48% of that group</td>
+</tr>
+<tr class="odd">
+<td>AI winter</td>
+<td>A slump in funding and interest after a wave of AI hype</td>
+</tr>
+<tr class="even">
+<td>Calibration</td>
+<td>Matching your confidence to the evidence, claim by claim</td>
+</tr>
+<tr class="odd">
+<td>Chinese Room</td>
+<td>Searle’s 1980 thought experiment: following rules to produce correct symbols, without understanding them</td>
+</tr>
+<tr class="even">
+<td>Systems reply</td>
+<td>The answer that the whole system, not the person inside, might understand</td>
+</tr>
+</tbody>
+</table>
+<div class="unit-nav">
+<p><a href="index.html">This week</a> · <strong>Reading</strong> · <a href="lab-1.html">Lab 1</a> | <a href="../unit-02/index.html">Unit 02: Prompting as a Discipline →</a></p>
+</div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="leaf" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 44C20 28 32 18 46 16c1 14-9 26-24 28-2 0-2 0-2 0z" fill="currentColor"/>
+      </svg>
+    </div>
+    <p>&copy; <span id="year">2026</span> Tim Richards</p>
+    <p class="art-credit">Illustrations in the style of <a href="https://www.cartoonsaloon.ie/irish-animation-studio/feature-films/song-of-the-sea/">Song of the Sea</a>, Cartoon Saloon, 2014.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../../../../../assets/js/main.js?v=4"></script>
+<script src="../../../../../assets/js/units.js?v=1"></script>
+</body>
+</html>

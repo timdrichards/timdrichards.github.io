@@ -1,0 +1,74 @@
+/* CICS 190G unit pages (courses/190g/27s/units/, built by _src/190g-units/build.py). */
+
+.course .draft-banner {
+  margin: 0 0 var(--space-3, 1.5rem);
+  padding: 0.75rem 1rem;
+  border: 2px dashed var(--clay);
+  border-radius: 6px;
+  color: var(--clay);
+  background: color-mix(in srgb, var(--clay) 6%, transparent);
+}
+
+.course .ai-statement {
+  margin: 0 0 1.25rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--sage);
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+  font-size: 0.95rem;
+}
+.course .ai-statement p { margin: 0; }
+
+.course .unit-nav {
+  margin: 1.25rem 0;
+  padding: 0.6rem 0.9rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.course .unit-nav p { margin: 0; }
+
+/* Callouts: the course's Evidence, Failure and Judgment colors. */
+.course .callout {
+  margin: 1.25rem 0;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--sage);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--sage) 10%, transparent);
+}
+.course .callout p:last-child { margin-bottom: 0; }
+.course .callout.evidence { border-color: #3d6b8f; background: color-mix(in srgb, #3d6b8f 8%, transparent); }
+.course .callout.failure  { border-color: var(--clay); background: color-mix(in srgb, var(--clay) 8%, transparent); }
+.course .callout.judgment { border-color: var(--forest); background: color-mix(in srgb, var(--forest) 8%, transparent); }
+
+/* Self-checks: the answer stays folded until the student opens it. */
+.course details.selfcheck {
+  margin: 1.25rem 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid #3d6b8f;
+  border-radius: 6px;
+}
+.course details.selfcheck summary { cursor: pointer; font-weight: 600; color: #3d6b8f; }
+.course details.selfcheck[open] summary { margin-bottom: 0.5rem; }
+
+.course .r2 {
+  font-size: 0.8em;
+  font-weight: 600;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  color: var(--forest);
+  background: color-mix(in srgb, var(--forest) 12%, transparent);
+  white-space: nowrap;
+}
+
+.course .todo {
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: #fff1b8;
+  color: var(--ink);
+}
+.course .button.todo { background: #fff1b8; color: var(--ink); cursor: not-allowed; }
+
+/* "This week" checklist: ticks are saved in this browser only. */
+.course ul.task-list { list-style: none; padding-left: 0.25rem; }
+.course ul.task-list input[type="checkbox"] { margin-right: 0.5rem; transform: scale(1.2); }
+.course ul.task-list li.done { color: color-mix(in srgb, var(--ink) 55%, transparent); }

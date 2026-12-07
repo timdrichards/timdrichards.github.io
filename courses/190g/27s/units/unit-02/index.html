@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 02: Prompting as a Discipline | CICS 190G Spring 2027 | Tim Richards</title>
+<meta name="description" content="CICS 190G Spring 2027, Unit 02: Prompting as a Discipline.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/style.css?v=10">
+<link rel="stylesheet" href="../../../../../assets/css/units.css?v=1">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../../../index.html">Tim Richards</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="../../../../../index.html#about">About</a></li>
+        <li><a href="../../../../../index.html#teaching" aria-current="page">Teaching</a></li>
+        <li><a href="../../../../../index.html#awards">Awards</a></li>
+        <li><a href="../../../../../index.html#research">Research Projects</a></li>
+        <li><a href="../../../../../writings.html">Writings</a></li>
+        <li><a href="../../../../../tools.html">Tools</a></li>
+        <li><a href="../../../../../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <article class="course">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><a href="../../index.html">CICS 190G course page</a></p>
+        <h1>Unit 02: Prompting as a Discipline</h1>
+        <p class="byline">CICS 190G · Spring 2027 · Week 2</p>
+      </div>
+    </div>
+
+    <div class="wrap prose">
+<div class="draft-banner"><strong>Draft for review.</strong> Not linked from anywhere on this site and not yet published to students.</div>
+<div class="ai-statement">
+<p><em>AI was a thought partner and initial drafter of material. The ideas, thoughts, and direction are those of the instructor, reviewed line by line before publishing to students.</em></p>
+</div>
+<div class="unit-nav">
+<p><a href="../unit-01/index.html">← Unit 01: Seeing Past the Marketing</a> | <strong>This week</strong> · <a href="reading.html">Reading</a> · <a href="lab-2.html">Lab 2</a> · <a href="portfolio-1.html">Portfolio 1</a></p>
+</div>
+<p><strong>Week 2 (Mon Feb 8 to Sun Feb 14).</strong> This week’s question: <strong>why does the same request, worded differently, get such different answers?</strong> You will learn what a model actually reads, change it on purpose, and measure each change as a count over several runs, not by how one answer looks.</p>
+<h3 id="this-week">This week</h3>
+<p>About 6.5 hours outside class, with Portfolio 1 the biggest piece. Tick each item off as you go.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Look over the Portfolio challenges</strong> for your major before Meeting 1: <span class="todo">Portfolio challenges (link to come)</span>. About 15 minutes.</label></li>
+<li><label><input type="checkbox" /><strong>Answer the one-question</strong> <span class="todo">Portfolio challenge choice (link to come)</span> in Meeting 1. You keep this challenge all term. About 1 minute.</label></li>
+<li><label><input type="checkbox" /><strong>Read</strong> <a href="reading.html">Unit 02 Reading: Prompting as a Discipline</a> through the end of the Notes. About 60 minutes.</label></li>
+<li><label><input type="checkbox" /><strong>Do the reading’s Exercise</strong> (about 20 minutes) and <strong>Home Exercise</strong> (about 30 minutes). Each ends with “You’ll know it works when”, so you can check yourself.</label></li>
+<li><label><input type="checkbox" /><strong>Take the</strong> <span class="todo">Pre-lab check (link to come)</span> before Friday’s lab: 3 questions, about 10 minutes, two attempts.</label></li>
+<li><label><input type="checkbox" /><strong>Lab 2</strong> in Friday’s lab (60 minutes), in the workbench: run four prompts on six messages and fill in the Lab 2 sheet beside them. Finish and submit it by Sun Feb 14, 11:59 pm: <a href="lab-2.html">Lab 2</a>. About 45 minutes after the lab.</label></li>
+<li><label><input type="checkbox" /><strong>Portfolio 1</strong>, in the workbench: your designed prompt against an unprompted baseline, on your challenge’s inputs 1 to 5. Submit by Sun Feb 14, 11:59 pm: <a href="portfolio-1.html">Portfolio 1</a>. About 2.5 hours.</label></li>
+<li><label><input type="checkbox" /><strong>Keep reading for Dialogue 1:</strong> <span class="todo">Dialogue 1: Correct Output and Understanding (link to come)</span>. About an hour this week.</label></li>
+</ul>
+<h3 id="by-the-end-of-this-week-you-can">By the end of this week you can</h3>
+<ol type="1">
+<li>Name what the model sees (the system prompt, your message, earlier turns, any examples), and say what each part changes.</li>
+<li>Rewrite a weak prompt using role, context and constraint, and compare the versions run against run. <span class="r2">(R2)</span></li>
+<li>Explain few-shot prompting as conditioning: examples in the prompt change what the model is likely to write next, not the model itself.</li>
+<li>Break a multi-step task into steps, and say where a chain of prompts beats asking once.</li>
+<li>Test whether a self-check step caught a real error or only rewrote the answer with more confidence. <span class="r2">(R2)</span></li>
+<li>Score outputs with yes/no checks over several runs, and report a pass rate with its count, such as 4 of 6. <span class="r2">(R2)</span></li>
+</ol>
+<p><span class="r2">(R2)</span> marks the objectives that count toward the course’s R2 (Analytic Reasoning) requirement.</p>
+<h3 id="the-week-meeting-by-meeting">The week, meeting by meeting</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>When</th>
+<th>What happens</th>
+<th>Bring or submit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Meeting 1 (Tue Feb 9)</td>
+<td><strong>What the model sees.</strong> The same request, two prompts. Role, context and constraint, run side by side and counted. <strong>The Portfolio</strong>, and choosing your challenge.</td>
+<td>Your device. The challenge-choice survey.</td>
+</tr>
+<tr class="even">
+<td>Meeting 2 (Thu Feb 11)</td>
+<td><strong>When wording is not enough.</strong> Examples in the prompt, breaking a task into steps, and asking the model to check itself, each measured.</td>
+<td>Your device.</td>
+</tr>
+<tr class="odd">
+<td>Lab (Fri Feb 12)</td>
+<td><strong>Lab 2:</strong> does the fix fix it? Four prompts and a self-check on six messages with known answers.</td>
+<td>Your device.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-one-rule-this-week">The one rule this week</h3>
+<div class="callout judgment">
+<p><strong>One run is an anecdote.</strong> Write your checks before you run anything, run each version more than once at fixed seeds, and report a count: “passed all checks in 4 of 6 runs”, not “worked well”.</p>
+</div>
+<h3 id="how-lab-2-and-portfolio-1-are-graded">How Lab 2 and Portfolio 1 are graded</h3>
+<p>Each is worth 20 points on a published checklist; every item is yes or no. Both are done and submitted in the workbench, on a laptop, an iPad or a phone; nothing is printed. In Lab 2 the workbench scores 10 points itself (your runs and your counts against the key) and a person scores the other 10 from your reflection. In Portfolio 1 the workbench scores 9 points and a person scores 11, including a spot check of three of your scores. Lab 2’s messages have known answers; the model’s results vary, and what you count is the result.</p>
+<h3 id="looking-ahead">Looking ahead</h3>
+<p>Unit 03 opens the machine: why a model that spells “strawberry” can still miscount its letters, and why the same prompt gives different answers. Your Lab 2 counts are a first look at the second question.</p>
+<div class="unit-nav">
+<p><a href="../unit-01/index.html">← Unit 01: Seeing Past the Marketing</a> | <strong>This week</strong> · <a href="reading.html">Reading</a> · <a href="lab-2.html">Lab 2</a> · <a href="portfolio-1.html">Portfolio 1</a></p>
+</div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="leaf" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 44C20 28 32 18 46 16c1 14-9 26-24 28-2 0-2 0-2 0z" fill="currentColor"/>
+      </svg>
+    </div>
+    <p>&copy; <span id="year">2026</span> Tim Richards</p>
+    <p class="art-credit">Illustrations in the style of <a href="https://www.cartoonsaloon.ie/irish-animation-studio/feature-films/song-of-the-sea/">Song of the Sea</a>, Cartoon Saloon, 2014.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../../../../../assets/js/main.js?v=4"></script>
+<script src="../../../../../assets/js/units.js?v=1"></script>
+</body>
+</html>

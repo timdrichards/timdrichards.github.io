@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 02 Reading: Prompting as a Discipline | CICS 190G Spring 2027 | Tim Richards</title>
+<meta name="description" content="CICS 190G Spring 2027, Unit 02 Reading: Prompting as a Discipline.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/style.css?v=10">
+<link rel="stylesheet" href="../../../../../assets/css/units.css?v=1">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../../../index.html">Tim Richards</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="../../../../../index.html#about">About</a></li>
+        <li><a href="../../../../../index.html#teaching" aria-current="page">Teaching</a></li>
+        <li><a href="../../../../../index.html#awards">Awards</a></li>
+        <li><a href="../../../../../index.html#research">Research Projects</a></li>
+        <li><a href="../../../../../writings.html">Writings</a></li>
+        <li><a href="../../../../../tools.html">Tools</a></li>
+        <li><a href="../../../../../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <article class="course">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><a href="../../index.html">CICS 190G course page</a></p>
+        <h1>Unit 02 Reading: Prompting as a Discipline</h1>
+        <p class="byline">CICS 190G · Spring 2027 · Week 2 · Reading</p>
+      </div>
+    </div>
+
+    <div class="wrap prose">
+<div class="draft-banner"><strong>Draft for review.</strong> Not linked from anywhere on this site and not yet published to students.</div>
+<div class="ai-statement">
+<p><em>AI was a thought partner and initial drafter of material. The ideas, thoughts, and direction are those of the instructor, reviewed line by line before publishing to students.</em></p>
+</div>
+<div class="unit-nav">
+<p><a href="../unit-01/index.html">← Unit 01: Seeing Past the Marketing</a> | <a href="index.html">This week</a> · <strong>Reading</strong> · <a href="lab-2.html">Lab 2</a> · <a href="portfolio-1.html">Portfolio 1</a></p>
+</div>
+<h3 id="learning-objectives">Learning Objectives</h3>
+<p>By the end of this unit you should be able to do each of these, not just recognize them. The Exercise, the Home Exercise, Lab 2 and Portfolio 1 check most of them directly.</p>
+<ol type="1">
+<li>Name what the model sees (the system prompt, your message, earlier turns, any examples), and say what each part changes.</li>
+<li>Rewrite a weak prompt using role, context and constraint, and compare the versions run against run. <span class="r2">(R2)</span></li>
+<li>Explain few-shot prompting as conditioning: examples in the prompt change what the model is likely to write next, not the model itself.</li>
+<li>Break a multi-step task into steps, and say where a chain of prompts beats asking once.</li>
+<li>Test whether a self-check step caught a real error or only rewrote the answer with more confidence. <span class="r2">(R2)</span></li>
+<li>Score outputs with yes/no checks over several runs, and report a pass rate with its count, such as 4 of 6. <span class="r2">(R2)</span></li>
+</ol>
+<p><span class="r2">(R2)</span> marks the objectives that count toward the course’s R2 (Analytic Reasoning) requirement.</p>
+<h3 id="introduction">Introduction</h3>
+<p>In Lab 1 you saw the same model give two different answers to the same question, and a small model miscount the letters in “strawberry”. This week asks a more practical question: why does the same request, worded differently, get such different answers, and how do you tell a better prompt from a lucky one?</p>
+<p>“Prompt engineering” is often sold as a bag of magic phrases. It is not. It is a discipline with two halves. The first half is design: knowing what the model actually reads, so you can change it on purpose. The second half is measurement: running a prompt more than once, scoring every output with checks you wrote before you looked, and reporting what you found as a count. The second half is the one most people skip, and it is the one this course grades.</p>
+<div class="callout judgment">
+<p><strong>The one rule: one run is an anecdote.</strong> A prompt that worked once has not been shown to work. Run it several times, on more than one input, and count.</p>
+</div>
+<h3 id="before-you-start">Before You Start</h3>
+<ol type="1">
+<li><strong>Bring the device you use for labs.</strong> Both meetings run prompts side by side in the workbench’s prompt bench.</li>
+<li><strong>Look over the Portfolio challenges for your major</strong> on Canvas. You pick one in Meeting 1 and keep it all term; Portfolio 1 is due Sunday.</li>
+<li><strong>Keep your Lab 1 results handy.</strong> Two of this week’s ideas (fixed seeds, and a model’s description of itself being generated text) come straight from it.</li>
+</ol>
+<h3 id="references">References</h3>
+<ul>
+<li>Lilian Weng, <a href="https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/">“Prompt Engineering”</a> (2023). A clear survey of the techniques in this unit; read the sections on few-shot and chain-of-thought.</li>
+<li>Tom Brown and others, <a href="https://arxiv.org/abs/2005.14165">“Language Models are Few-Shot Learners”</a> (2020). The GPT-3 paper that showed examples in a prompt can stand in for training. Optional; Section 1 is readable.</li>
+<li>Jason Wei and others, <a href="https://arxiv.org/abs/2201.11903">“Chain-of-Thought Prompting Elicits Reasoning in Large Language Models”</a> (2022). Writing out steps helps on multi-step problems. Optional.</li>
+<li>Jie Huang and others, <a href="https://arxiv.org/abs/2310.01798">“Large Language Models Cannot Self-Correct Reasoning Yet”</a> (2024). When a model checks its own answer with no outside information, it often does not improve, and sometimes gets worse. Optional; the introduction makes the point.</li>
+</ul>
+<h3 id="notes">Notes</h3>
+<p>The Notes cover what the model reads, three ways to change it, how to measure the change, and three techniques for harder tasks: examples, steps and self-checks.</p>
+<h4 id="what-the-model-actually-sees">What the model actually sees</h4>
+<p>A chatbot looks like a conversation, but the model does not see a conversation. Before each reply, the app joins everything into one long text and hands it over: a <strong>system prompt</strong> (instructions the app writes, which you usually never see), every earlier turn of the chat, and your newest message, each marked with a label such as “user” or “assistant”. The model’s only job is to continue that text, one piece at a time. The whole text it reads is called the <strong>context window</strong>, and it has a size limit.</p>
+<p>Two things follow. First, everything in the window shapes the answer, including things you forgot were there: an earlier turn, a pasted document, the app’s hidden instructions. Second, nothing outside the window does. The model itself has no memory of you between chats. Apps that seem to remember you, such as ChatGPT’s and Gemini’s memory features, save notes about you and paste them back into the window when a new chat starts. It is still text in the window.</p>
+<div class="callout failure">
+<p><strong>Watch out.</strong> When a model “says” it is a helpful assistant made by some company, that is usually the system prompt talking: text it was given, continued. Lab 1’s probe 5 showed how loose that can be.</p>
+</div>
+<h4 id="three-levers-role-context-constraint">Three levers: role, context, constraint</h4>
+<p>Take a weak prompt: “Explain the causes of World War I.” It works, in the sense that you get an answer. But whose answer, for whom, and how long? Three changes do most of the work.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lever</th>
+<th>What you add</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Role</td>
+<td>Who is speaking, which pulls the style and vocabulary of that kind of writing</td>
+<td>“You are a history tutor for a first-year college class.”</td>
+</tr>
+<tr class="even">
+<td>Context</td>
+<td>What the reader already knows and what the answer is for</td>
+<td>“The student has read one textbook chapter and has an exam on Friday.”</td>
+</tr>
+<tr class="odd">
+<td>Constraint</td>
+<td>The shape of the output: length, format, what to include or leave out</td>
+<td>“Answer in exactly 3 bullets, each under 20 words, each naming one cause.”</td>
+</tr>
+</tbody>
+</table>
+<p>A role is not a costume the model puts on. It is more text in the window, and text about history tutors is followed, in the writing the model learned from, by a particular kind of explanation. Context narrows which explanation fits. A constraint is the lever you can check most easily: either there are 3 bullets or there are not.</p>
+<h4 id="one-run-is-an-anecdote">One run is an anecdote</h4>
+<p>Suppose your rewritten prompt gives a great answer. Was it the prompt, or a lucky draw? You cannot tell from one run, because (as Lab 1 showed and Unit 03 explains) the model’s output varies unless the settings are fixed. So:</p>
+<ol type="1">
+<li><strong>Write yes/no checks before you run anything.</strong> “Exactly 3 bullets.” “Names the assassination of Archduke Franz Ferdinand.” A check has to be something two people would agree on.</li>
+<li><strong>Run each version several times</strong>, at fixed seeds so anyone can repeat your runs, and on more than one input.</li>
+<li><strong>Count.</strong> Report “passed all checks in 4 of 6 runs”, not “worked well”. A count says how much evidence you have; an adjective hides it.</li>
+</ol>
+<p>Six runs is still a small sample. “4 of 6” is better evidence than “1 of 1”, and it is not a guarantee about the next hundred.</p>
+<p><strong>Is the gap real?</strong> Before you call one prompt better than another, ask whether the difference could be luck. With six runs each, it easily can: 4 of 6 against 3 of 6 is no evidence at all, and even 5 of 6 against 2 of 6 happens by chance often enough that you should not trust it. Only a gap as wide as 6 of 6 against 1 of 6 is hard to explain by luck. So report both counts, call a small gap a lead to test rather than a result, and get more evidence before you decide: new seeds and new inputs, not the same seeds again, since a fixed seed repeats the same run.</p>
+<h4 id="examples-in-the-prompt-few-shot">Examples in the prompt (few-shot)</h4>
+<p>Some things are easier to show than to describe. If you want dates written as 2027-03-08, the clearest instruction is two examples of input and correct output, placed before the real input. This is <strong>few-shot prompting</strong>. The 2020 GPT-3 paper made it famous: with a few examples in the prompt, a model that was never trained on a task could often do it.</p>
+<p>It is worth being exact about what happens. The model does not learn in the sense of changing. Its weights, the numbers fixed in training, are the same before and after. The examples are more text in the window, and they make some continuations much more likely than others: the format of your examples, their labels, their length. Open a new chat and the “learning” is gone. That is why this course calls it <strong>conditioning</strong>, not learning.</p>
+<p>Examples condition everything, including mistakes. If both your examples are short, the answers tend to get short. If your examples cover two of the three labels a task needs, the model tends to use the third less. These are claims to test, not facts to memorize: Part 2 of the Exercise has you test the first one. Choose examples that cover the cases that matter, and check them as carefully as the task.</p>
+<h4 id="breaking-a-task-into-steps">Breaking a task into steps</h4>
+<p>Some tasks fail asked all at once and succeed in pieces. Give a small model nine product reviews and ask “Which product gets the most complaints about battery life?” and it will often name the product mentioned most, or the first one. Ask instead in steps:</p>
+<ol type="1">
+<li>For each review, write the product and whether it complains about battery life (yes or no).</li>
+<li>Count the yes answers for each product.</li>
+<li>Name the product with the most.</li>
+</ol>
+<p>This is <strong>decomposition</strong>, and when each step’s output becomes the next step’s input it is a <strong>chain</strong>. Chains help for two reasons. Each step is simpler than the whole. And each step leaves something you can check: you can read the step 1 list and see a mistake before it spreads. Asking for the steps inside one prompt (“work it out step by step, then answer”) helps for a similar reason, and the 2022 chain-of-thought paper measured it.</p>
+<p>A chain is not free. It takes more runs, more time and more places for something to go wrong. Use one when the task has steps a person would take, not by habit.</p>
+<h4 id="asking-the-model-to-check-itself">Asking the model to check itself</h4>
+<p>A tempting fix for a wrong answer is to ask the model to check its work: “Review your answer for errors and correct it.” Sometimes this catches a real mistake. Often it does something else: rewrites a correct answer in more confident language, “corrects” something that was right, or keeps the same error and says it checked. A 2024 study (Huang and others) found that when a model checks its own reasoning with no outside information, its answers often do not improve and sometimes get worse.</p>
+<p>So treat a self-check as a claim, and test it. For each answer, there are four outcomes:</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Right after the check</th>
+<th>Wrong after the check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Right before</strong></td>
+<td>Kept a right answer</td>
+<td>Broke a right answer</td>
+</tr>
+<tr class="even">
+<td><strong>Wrong before</strong></td>
+<td>Fixed a real error</td>
+<td>Missed the error</td>
+</tr>
+</tbody>
+</table>
+<p>A self-check is worth its cost only if “fixed” happens more than “broke”, by a gap wide enough to pass “Is the gap real?” above. Fixed 2 and broke 1 shows nothing yet. It does best when it has something real to check against: the original input, a rule you stated, or a source. “Check each date against its message” gives it something to look at. “Make sure this is correct” does not.</p>
+<div class="callout failure">
+<p><strong>Misconceptions to name.</strong> “There is a perfect prompt for this”: there are better and worse prompts, measured by counts on inputs you care about, and the best one for one model may not be best for another. “The model learned from my examples”: its weights did not change; open a new chat and the examples are gone. “It checked its work, so it is right”: a self-check is more generated text; count what it fixed and what it broke.</p>
+</div>
+<h3 id="exercise">Exercise</h3>
+<p><strong>Task:</strong> Part 1, decide which of two prompts is better from a table of scored runs (about 20 minutes, on paper or in a notes app). Part 2, test one claim from the Notes yourself (about 15 minutes, in the workbench’s prompt bench).</p>
+<h4 id="part-1-read-the-table">Part 1: read the table</h4>
+<p>A student wants club announcements summarized for first-year students. Two prompts, run on two announcements at three seeds each, so six outputs per prompt:</p>
+<ul>
+<li><strong>Prompt A (plain):</strong> “Summarize this announcement.”</li>
+<li><strong>Prompt B (role and constraint):</strong> “You write the weekly events email for first-year students. Summarize this announcement in exactly two sentences, and include the date and the place.”</li>
+</ul>
+<p>Before running anything, the student wrote three yes/no checks: <strong>two sentences</strong>, <strong>includes the date</strong>, <strong>includes the place</strong>. The scores (Y is yes, N is no):</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Output</th>
+<th>A: two sentences</th>
+<th>A: date</th>
+<th>A: place</th>
+<th>B: two sentences</th>
+<th>B: date</th>
+<th>B: place</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 (announcement 1, seed 1)</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+</tr>
+<tr class="even">
+<td>2 (announcement 1, seed 2)</td>
+<td>N</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+</tr>
+<tr class="odd">
+<td>3 (announcement 1, seed 3)</td>
+<td>N</td>
+<td>Y</td>
+<td>N</td>
+<td>Y</td>
+<td>N</td>
+<td>Y</td>
+</tr>
+<tr class="even">
+<td>4 (announcement 2, seed 1)</td>
+<td>Y</td>
+<td>N</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+</tr>
+<tr class="odd">
+<td>5 (announcement 2, seed 2)</td>
+<td>N</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td>6 (announcement 2, seed 3)</td>
+<td>N</td>
+<td>N</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>For each prompt, how many of the six outputs passed <strong>all three</strong> checks? Write each as a count and a percent.</li>
+<li>Which check did Prompt B improve the most? Give the count for each prompt.</li>
+<li>Output 1 of Prompt A passed every check. If the student had run Prompt A only once, at seed 1, what would they have concluded?</li>
+<li>Does Prompt B’s result mean it will pass all three checks on two-thirds of next semester’s announcements? Say why or why not in one or two sentences.</li>
+</ol>
+<details class="selfcheck">
+<summary>
+Check yourself: you’ll know it works when…
+</summary>
+<p>you have Prompt A at 1 of 6 (17%) and Prompt B at 4 of 6 (67%); you name “two sentences” as the check B improved most (2 of 6 for A, 6 of 6 for B); your answer to question 3 says one run would have made Prompt A look perfect; and your answer to question 4 says six outputs on two announcements is a small sample, so 67% is an estimate, not a promise.</p>
+</details>
+<p>Two slips worth avoiding:</p>
+<ul>
+<li><strong>Counting checks instead of outputs.</strong> Prompt A passed 11 of 18 checks, but only 1 output passed all three. The student needs outputs that pass everything.</li>
+<li><strong>Calling B perfect.</strong> B still missed the date once and the place once. A constraint fixed the format; it did not fix the content.</li>
+</ul>
+<h4 id="part-2-do-short-examples-give-short-answers">Part 2: do short examples give short answers?</h4>
+<p>The Notes claim that if your examples are short, the answers get short. Test it on the Small model. Everyone uses the same prompts, so the class can pool its counts on Friday. Pick your own three seeds (any three whole numbers, such as the last three digits of your student ID, one at a time) and write them down: the same seed repeats the same run, so the pool only grows if people use different seeds.</p>
+<p><strong>Example 1, review:</strong> “I bought the Trail Lamp for camping. It is bright enough to light the whole tent and the handle folds flat, which I like. But the switch is stiff, and twice it turned on in my bag and drained the batteries before the trip.”</p>
+<ul>
+<li>Short summary (6 words): “Bright and compact, but switch fails.”</li>
+<li>Long summary (34 words): “The reviewer likes how bright the Trail Lamp is and how flat the handle folds, but the stiff switch turned the lamp on inside a bag twice and drained the batteries before a trip.”</li>
+</ul>
+<p><strong>Example 2, review:</strong> “The Kettle Pro boils water in about two minutes, which is faster than my old one. The lid is hard to open with one hand, and the base is so light that the kettle tips if you lift it carelessly. Still, I use it every morning.”</p>
+<ul>
+<li>Short summary (7 words): “Fast, but awkward lid and light base.”</li>
+<li>Long summary (32 words): “The reviewer finds the Kettle Pro faster than their old kettle, but says the lid is hard to open one-handed and the light base tips easily; they still use it every morning.”</li>
+</ul>
+<p><strong>Test review:</strong> “The Desk Fan Mini is quiet enough for a bedroom and the clip holds tight on a shelf. The cord is short, so I needed an extension, and the top speed is not strong on hot days. For the price it does the job.”</p>
+<ol type="1">
+<li>Write one yes/no check before you run anything: <strong>the summary is under 15 words</strong>.</li>
+<li><strong>Prompt S (short examples):</strong> Example 1’s review and short summary, Example 2’s review and short summary, then “Review: [the test review] Summary:”. Label each part “Review:” and “Summary:”.</li>
+<li><strong>Prompt L (long examples):</strong> the same, with the long summaries.</li>
+<li>Predict which prompt will pass the check more often, and write it down.</li>
+<li>Run each prompt at your three seeds. Count the words in each summary and score the check.</li>
+<li>Report: your three seeds, Prompt S passed in [x] of 3, Prompt L in [y] of 3, the word counts of all six summaries, and one sentence on whether the gap passes “Is the gap real?”.</li>
+</ol>
+<details class="selfcheck">
+<summary>
+Check yourself: you’ll know it works when…
+</summary>
+<p>your check and your prediction were written before the first run; your report gives both counts and all six word counts; and your last sentence judges the gap by the rule in the Notes. Even 3 of 3 against 0 of 3 is only three runs each, so the honest conclusion on your own is “the claim held here, on one review”, or “it did not hold here”. Either is a good result if the counts back it. On Friday the class pools its counts, which is far more runs than any one person has.</p>
+</details>
+<h3 id="real-world">Real World</h3>
+<p>Every chatbot product wraps your message in instructions you do not see. Some companies publish theirs: Anthropic, for one, posts the system prompts for its Claude apps in its release notes, and they run to thousands of words. When a product refuses a request, adds a disclaimer, or answers in a house style, the system prompt is often why.</p>
+<p>You can use the same levers on any tool you already use. Next time an AI answer is too long, too vague or pitched wrong, do not just ask again. Add one lever (who is speaking, who it is for, what shape the answer takes), run it twice, and see whether the change holds.</p>
+<h3 id="home-exercise">Home Exercise</h3>
+<p><strong>Task:</strong> Design one prompt for a task from your own major, and measure it. About 30 minutes, on the UMass AI portal.</p>
+<ol type="1">
+<li>Pick a small, real task from your field: summarize an abstract for a classmate, turn lab notes into a methods paragraph, draft a polite email to a client, label survey comments. Write the plain prompt you would naturally type.</li>
+<li>Write <strong>two yes/no checks</strong> a classmate could apply in under a minute. Write them before you run anything.</li>
+<li>Write a designed prompt that adds a role, context and a constraint. Label each part.</li>
+<li>Run each prompt three times, in a new chat each time, on the same input. Score every output on both checks.</li>
+<li>Report: plain prompt, passed both checks in [x] of 3; designed prompt, [y] of 3. One sentence on which lever made the difference.</li>
+</ol>
+<details class="selfcheck">
+<summary>
+Check yourself: you’ll know it works when…
+</summary>
+<p>your checks were written before your first run, your report gives counts out of 3 rather than adjectives, and your sentence names a lever and the check it changed. If both prompts scored 3 of 3, your checks were too easy; make one harder and run again.</p>
+</details>
+<h3 id="looking-ahead">Looking Ahead</h3>
+<p>Friday’s Lab 2 measures three prompts and a self-check step on six messages with known answers, so you can count exactly what each change fixed and what it broke. Portfolio 1, due Sunday, does the same for the challenge you chose: your designed prompt against an unprompted baseline. Unit 03 opens the machine: why the model cannot see the letters in “strawberry”, and why the same prompt gives different answers.</p>
+<h3 id="reference">Reference</h3>
+<h4 id="what-the-model-sees">What the model sees</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Who writes it</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>System prompt</td>
+<td>The app or the person building the tool</td>
+<td>“You are a history tutor.”</td>
+</tr>
+<tr class="even">
+<td>Earlier turns</td>
+<td>You and the model, earlier in the chat</td>
+<td>Your last question and its answer</td>
+</tr>
+<tr class="odd">
+<td>Examples</td>
+<td>You, inside your message</td>
+<td>Two inputs with their correct outputs</td>
+</tr>
+<tr class="even">
+<td>Your message</td>
+<td>You</td>
+<td>“Explain the causes of World War I.”</td>
+</tr>
+</tbody>
+</table>
+<h4 id="words-to-know">Words to know</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Context window</td>
+<td>Everything the model reads before it replies, up to a size limit</td>
+</tr>
+<tr class="even">
+<td>System prompt</td>
+<td>Instructions placed before the conversation, usually hidden from the user</td>
+</tr>
+<tr class="odd">
+<td>Few-shot prompting</td>
+<td>Putting worked examples of input and output in the prompt</td>
+</tr>
+<tr class="even">
+<td>Conditioning</td>
+<td>Changing what is likely to come next by changing the text before it; the model itself does not change</td>
+</tr>
+<tr class="odd">
+<td>Decomposition</td>
+<td>Splitting a task into smaller steps</td>
+</tr>
+<tr class="even">
+<td>Chain</td>
+<td>A sequence of prompts where each step’s output is the next step’s input</td>
+</tr>
+<tr class="odd">
+<td>Self-check</td>
+<td>Asking the model to review and correct its own answer</td>
+</tr>
+<tr class="even">
+<td>Pass rate</td>
+<td>How many outputs passed every check, out of how many were run, e.g. 4 of 6</td>
+</tr>
+</tbody>
+</table>
+<div class="unit-nav">
+<p><a href="../unit-01/index.html">← Unit 01: Seeing Past the Marketing</a> | <a href="index.html">This week</a> · <strong>Reading</strong> · <a href="lab-2.html">Lab 2</a> · <a href="portfolio-1.html">Portfolio 1</a></p>
+</div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="leaf" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 44C20 28 32 18 46 16c1 14-9 26-24 28-2 0-2 0-2 0z" fill="currentColor"/>
+      </svg>
+    </div>
+    <p>&copy; <span id="year">2026</span> Tim Richards</p>
+    <p class="art-credit">Illustrations in the style of <a href="https://www.cartoonsaloon.ie/irish-animation-studio/feature-films/song-of-the-sea/">Song of the Sea</a>, Cartoon Saloon, 2014.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../../../../../assets/js/main.js?v=4"></script>
+<script src="../../../../../assets/js/units.js?v=1"></script>
+</body>
+</html>
