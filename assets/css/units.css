@@ -72,3 +72,55 @@
 .course ul.task-list { list-style: none; padding-left: 0.25rem; }
 .course ul.task-list input[type="checkbox"] { margin-right: 0.5rem; transform: scale(1.2); }
 .course ul.task-list li.done { color: color-mix(in srgb, var(--ink) 55%, transparent); }
+
+/* Exercises, boxed as in the course book. */
+.course .exercise {
+  margin: 1.75rem 0;
+  padding: 0.25rem 1.25rem 1rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--forest);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--forest) 3%, transparent);
+}
+
+/* Diagrams: drawn from the course book's figure code; these set its colors. */
+.course figure.diagram {
+  --cds-text-primary: var(--ink);
+  --cds-text-secondary: color-mix(in srgb, var(--ink) 65%, transparent);
+  --cds-chart-axis: color-mix(in srgb, var(--ink) 45%, transparent);
+  --cds-chart-categorical-1: var(--clay);
+  --cds-chart-reference-tint: color-mix(in srgb, var(--sage) 25%, transparent);
+  margin: 1.75rem 0;
+  text-align: center;
+}
+.course figure.diagram svg { width: 100%; max-width: 640px; height: auto; font-family: Inter, system-ui, sans-serif; }
+.course figure.diagram figcaption { margin-top: 0.4rem; font-size: 0.9rem; color: color-mix(in srgb, var(--ink) 70%, transparent); }
+
+/* Answer boxes in the exercises: typed answers stay in this browser. */
+.course textarea.answer {
+  display: block;
+  width: 100%;
+  margin: 0.25rem 0 1rem;
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  font-size: 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  resize: vertical;
+}
+.course textarea.answer:focus { outline: 2px solid var(--sage); border-color: var(--sage); }
+
+/* Sample answers behind a reveal that opens after the student writes. */
+.course details.answer-reveal {
+  margin: 1rem 0 0.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #3d6b8f;
+  border-radius: 6px;
+  background: var(--bg);
+}
+.course details.answer-reveal summary { cursor: pointer; font-weight: 600; color: #3d6b8f; }
+.course details.answer-reveal.locked summary { cursor: not-allowed; opacity: 0.55; }
+.course details.answer-reveal[open] summary { margin-bottom: 0.5rem; }
+.course .reveal-hint { margin: 1rem 0 0.25rem; font-size: 0.9rem; color: color-mix(in srgb, var(--ink) 65%, transparent); }
+.course .reveal-hint.nudge { color: var(--clay); }

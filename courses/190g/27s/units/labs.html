@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Labs Work | CICS 190G Spring 2027 | Tim Richards</title>
+<meta name="description" content="CICS 190G Spring 2027, How the Labs Work.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../../../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/style.css?v=10">
+<link rel="stylesheet" href="../../../../assets/css/units.css?v=4">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../../index.html">Tim Richards</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="../../../../index.html#about">About</a></li>
+        <li><a href="../../../../index.html#teaching" aria-current="page">Teaching</a></li>
+        <li><a href="../../../../index.html#awards">Awards</a></li>
+        <li><a href="../../../../index.html#research">Research Projects</a></li>
+        <li><a href="../../../../writings.html">Writings</a></li>
+        <li><a href="../../../../tools.html">Tools</a></li>
+        <li><a href="../../../../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <article class="course">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><a href="../index.html">CICS 190G course page</a></p>
+        <h1>How the Labs Work</h1>
+        <p class="byline">CICS 190G · Spring 2027 · Labs</p>
+      </div>
+    </div>
+
+    <div class="wrap prose">
+<div class="draft-banner"><strong>Draft for review.</strong> Not linked from anywhere on this site and not yet published to students.</div>
+<div class="ai-statement">
+<p><em>AI was a thought partner and initial drafter of material. The ideas, thoughts, and direction are those of the instructor, reviewed line by line before publishing to students.</em></p>
+</div>
+<p>The unit readings make claims about how generative AI works and where it fails. The labs are where you test them. Each week the reading explains an idea, such as how a model turns text into tokens or why the same question gets different answers, and the lab puts that idea in front of real models so you can see it for yourself. You will not take the readings’ word for anything you can check, and by the end of the term you will not take anyone’s word for a claim about AI that you can check either.</p>
+<p>That is the habit the labs build: say what you expect, run the experiment, count what happened, and explain the gap between the two. It is the same habit Unit 01 calls calibration. A person who has run the experiment can tell an overstated claim from a true one; a person who has only read about it usually cannot.</p>
+<h3 id="how-the-labs-are-organized">How the labs are organized</h3>
+<p>There are ten labs, and each goes with one unit. For Units 1 to 6 the numbers match (Lab 3 goes with Unit 03). Unit 07, on red-teaming, has the midterm audit instead of a lab, so from then on the lab number is one behind the reading: Lab 7 goes with Unit 08, and Lab 10 with Unit 11. Units 12 and 13 use the lab session for other work, a retraction workshop and the capstone, which have their own pages. Dates and due dates are on each unit’s This week page, not here, because they change from term to term.</p>
+<p>Every lab runs the same way, so that after the first two you can spend your attention on the idea rather than the instructions.</p>
+<p><strong>Before the lab.</strong> Read the unit’s reading and do its exercises. Take the three-question pre-lab check on Canvas (about 10 minutes). Some labs ask you to bring something, such as 20 terms from your major; the lab’s first page says so.</p>
+<p><strong>Predict.</strong> Before you run anything, you write down what you expect to happen. The workbench locks your prediction, with the time, at your first run, so it cannot be changed afterward. A wrong prediction costs you nothing. A missing one costs points, because the prediction is what turns a demonstration into an experiment.</p>
+<p><strong>By hand.</strong> In the labs about how models work inside (Labs 3, 4 and 5), you work a small version of the mechanism on paper first: a few probabilities, a few short vectors, one step of attention. Then you check your numbers against the workbench. Doing it by hand once is what makes the screen make sense.</p>
+<p><strong>Test on real models.</strong> You run the lab’s prompts on the course’s models, usually several times and with more than one setting, and record what happened. Most labs ask you to count: how many of 20 answers were right, how many runs gave the same answer. One surprising answer is an anecdote; a count is evidence.</p>
+<p><strong>Reflect.</strong> A 150 to 250 word reflection, finished after the lab session and due on the date on the unit’s This week page, connects what you saw to how the system works underneath. Each lab gives you its questions. The best reflections cite a specific run and say what it shows.</p>
+<p>Each lab ends with its grading checklist. Every item is yes or no and worth 1 or 2 points, so you can see before you submit exactly what earns credit. Items marked R2 are the ones that count toward the course’s Analytic Reasoning goals.</p>
+<h3 id="the-tools">The tools</h3>
+<p>You will use two tools all term: the course workbench and the UMass AI portal. Both run in a web browser on a laptop, and the workbench also works on an iPad or a phone. There is nothing to install and nothing to buy.</p>
+<p><strong>The UMass AI portal</strong> (<a href="https://genai.umass.edu">genai.umass.edu</a>, officially the UMass GenAI Platform; sign in with your NetID) is the university’s AI chat service for students. It gives you access to large, current commercial models, the kind most people mean when they say “AI”. In the labs it plays the part of the frontier: when you want to know whether a failure is a small-model problem or a problem with this kind of system in general, you try the same thing on the portal.</p>
+<p><strong>The course workbench</strong> is a web app built for this course. It runs small, open models that are hosted for the course, and it lets you do things a chat window does not: fix the randomness so a result can be repeated, run the same prompt many times and count the answers, and look inside the model at its tokens, its next-word probabilities, its map of meanings and its attention. It also keeps a record of every run, which is how a lab is checked.</p>
+<p>The workbench offers four models. You will use the first two in almost every lab.</p>
+<p><strong>Tiny</strong> is the smallest model, chosen because it fails where you can see it. When Tiny gets something wrong, it is usually easy to tell, which makes it good for learning what failure looks like.</p>
+<p><strong>Small</strong> is three times the size and the default for most labs. It is good enough to be useful and small enough to still make mistakes you can study.</p>
+<p><strong>Medium</strong> is larger again and can call tools, so it is used in Lab 7, on agents.</p>
+<p><strong>The embedding model</strong> does not write text. It turns a piece of text into a list of numbers that places it on a map of meaning, and it is used in Labs 4 and 6.</p>
+<p>Lab 5 also looks inside an older, much smaller model, GPT-2 small, because its attention can be shown in full.</p>
+<p>The workbench has a screen for each kind of lab. You will meet them one at a time.</p>
+<p><strong>Prompt bench.</strong> Write a prompt, run it on one or two models, repeat it, and compare the answers side by side. You can mark part of an answer and save it as a finding, which you can rerun later to see whether it still happens. Most labs start here.</p>
+<p><strong>Tokenizer.</strong> Guess how many tokens a text is, then see how the model actually splits it.</p>
+<p><strong>Sampling.</strong> Run one prompt ten times at a temperature and count the different answers, or look at the model’s top ten next words and watch the temperature reshape them.</p>
+<p><strong>Embeddings.</strong> Plot up to 30 terms by meaning, compare any two, and search a set of documents by meaning and by shared words side by side.</p>
+<p><strong>Attention heatmap.</strong> See which earlier words each word attends to, for a short sentence.</p>
+<p><strong>Pipeline builder and agent loop.</strong> Assemble a retrieval pipeline from its parts, and give a model tools to use, for Labs 6 to 8.</p>
+<p>Treat this page as a claim, too. It says what these tools are and what they do. Lab 1 asks you to check it against what the tools themselves say, and to find out the things this page does not tell you.</p>
+<h3 id="how-to-use-the-tools-in-a-lab">How to use the tools in a lab</h3>
+<p><strong>Open the lab’s preset.</strong> Most labs have a preset in the workbench that sets up the screen, the models and the settings the lab needs. Start from it, so your runs can be compared with everyone else’s.</p>
+<p><strong>Three settings matter.</strong> <em>Temperature</em> controls how much chance is in the answer: at 0 the model always takes its most likely next word, and higher values let less likely words through (Unit 03 explains why). <em>Seed</em> fixes the chance: the same prompt, settings and seed give the same answer every time, which is what makes a run repeatable. <em>Length</em> caps how long an answer can be. The lab tells you what to set; when it does not, leave the preset alone.</p>
+<p><strong>Record as you go.</strong> The lab sheet sits beside the runs in the workbench. The workbench fills in what it can from your runs, such as the answers and counts; you check them and write the rest. Copy portal answers into the sheet word for word. A summary of what a model said is not evidence of what it said.</p>
+<p><strong>Save and submit.</strong> The workbench saves your session as you work. When you are done, submit it from the workbench. Submitting stamps the time and makes the session final, so check the checklist first.</p>
+<p><strong>What is recorded.</strong> Every run you make in the workbench is logged with your name, so that your submitted counts can be checked against what you actually ran. Do not put anything in a prompt that you would not want a grader to read, and never put another person’s private information in a prompt, in the workbench or on the portal.</p>
+<h3 id="how-a-lab-is-graded">How a lab is graded</h3>
+<p>Each lab goes through four steps. First, software (not AI) checks that the session is complete: the required runs are there, the prediction came before the runs, and the counts you report match the log. Second, an AI reviewer reads your submission with instructions written for that lab and points the grader to parts worth a close look, such as a claim your counts do not support. It never suggests a grade. Third, a person scores the lab against the checklist and writes feedback. Fourth, the AI reviewer flags anything the grader may have missed or any score that looks out of line with similar work, and the grader decides. A person gives every grade, and regrade requests always go to a person.</p>
+<h3 id="if-something-goes-wrong">If something goes wrong</h3>
+<p>If a model is slow or does not answer, wait a minute and run again; the workbench tells you when a model is down. If a tool will not run on your device, work with a teammate or from the instructor’s screen. It will not affect your grade. If a result surprises you, that is not a problem to fix. Write it down: it may be the most interesting thing in your reflection.</p>
+<h3 id="the-labs">The labs</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Lab</th>
+<th>Title</th>
+<th>Goes with</th>
+<th>Workbench screen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>A self-audit of the course’s own tools</td>
+<td>Unit 01</td>
+<td>Prompt bench</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Does the fix fix it?</td>
+<td>Unit 02</td>
+<td>Prompt bench</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Tokens and chance</td>
+<td>Unit 03</td>
+<td>Tokenizer; sampling</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Meaning by hand, then at scale</td>
+<td>Unit 04</td>
+<td>Embeddings</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Attention by hand</td>
+<td>Unit 05</td>
+<td>Attention heatmap</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Grounding answers in sources</td>
+<td>Unit 06</td>
+<td>Pipeline builder</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Agents and tools</td>
+<td>Unit 08</td>
+<td>Agent loop</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Choosing the approach</td>
+<td>Unit 09</td>
+<td>Two pipelines side by side</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Whose defaults?</td>
+<td>Unit 10</td>
+<td>Prompt bench, batch mode</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>A consistency check</td>
+<td>Unit 11</td>
+<td>Prompt bench, batch mode</td>
+</tr>
+</tbody>
+</table>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="leaf" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 44C20 28 32 18 46 16c1 14-9 26-24 28-2 0-2 0-2 0z" fill="currentColor"/>
+      </svg>
+    </div>
+    <p>&copy; <span id="year">2026</span> Tim Richards</p>
+    <p class="art-credit">Illustrations in the style of <a href="https://www.cartoonsaloon.ie/irish-animation-studio/feature-films/song-of-the-sea/">Song of the Sea</a>, Cartoon Saloon, 2014.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../../../../assets/js/main.js?v=4"></script>
+<script src="../../../../assets/js/units.js?v=3"></script>
+</body>
+</html>

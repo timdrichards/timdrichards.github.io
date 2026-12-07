@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../../../assets/css/style.css?v=10">
-<link rel="stylesheet" href="../../../../../assets/css/units.css?v=1">
+<link rel="stylesheet" href="../../../../../assets/css/units.css?v=4">
 </head>
 <body>
 
@@ -53,137 +53,164 @@
 <div class="unit-nav">
 <p><a href="../unit-01/index.html">← Unit 01: Seeing Past the Marketing</a> | <a href="index.html">This week</a> · <a href="reading.html">Reading</a> · <strong>Lab 2</strong> · <a href="portfolio-1.html">Portfolio 1</a></p>
 </div>
-<p><strong>Lab 2: Does the fix fix it?</strong> Friday lab (60 minutes). Due Sun Feb 14, 11:59 pm. Solo; talk it through with your team, but the work is yours. 20 points in all, all in the workbench's Lab 2 sheet: <span class="button wb todo">Open Lab 2 in the workbench (link to come)</span>. The workbench scores 10 points itself; a person scores the other 10. Nothing is printed. Lab 2 is 1 of 10 labs (labs are 28% of the grade, lowest 2 dropped). Everything works on a laptop, an iPad or a phone.</p>
-<p>The task: six short course messages, each with at most one due date. The right output for each is the final due date as YYYY-MM-DD, or "none". Every message has one right answer, and the key is in the sheet, so you can count exactly what each prompt gets right.</p>
-<h4 id="what-to-do">What to do</h4>
+<p><strong>Due Sun Feb 14, 11:59 pm, in the workbench.</strong> <span class="button wb todo">Open Lab 2 in the workbench (link to come)</span></p>
+<p>Unit 02 made a claim you have probably never seen tested: most prompting advice rests on one run, on one input, compared with nothing. A phrase that “works” may only have been lucky. A self-check that “caught the error” may have broken two right answers on the way. This lab is where you find out for yourself, with numbers.</p>
+<p>The task is small on purpose. You will pull the due date out of six short course messages, the kind that land in your inbox every week. Each message has exactly one right answer, so there is no arguing about whether an output is good: it has the right date or it does not. That is what makes this lab a measurement rather than an impression. When you change the prompt, you can count exactly what the change fixed and what it broke.</p>
+<p>You will try the three moves from the reading in order. First a constraint, which says exactly what shape the answer must take. Then examples, which condition the model on what a right answer looks like, including two traps that are not about essays or lab reports at all. Then a self-check, which asks the model to compare each date with its message. The messages are built to catch the mistakes Unit 02 warned about: a date that changed, a date that is not a due date, and a due date without its month.</p>
+<p>Before you run anything, you will predict. Predictions matter because they show you what you believed before the evidence came in. Many people expect the self-check to help. Write down what you expect, and then see.</p>
+<div class="callout note">
+<p><strong>This lab.</strong> Solo, team help encouraged. 60 minutes in the lab session, 20 points, with the reflection due on the date on this unit’s This week page. Everything happens in the workbench: you run the prompts in the prompt bench and fill in the Lab 2 sheet beside them, then submit one session. The workbench scores 10 points itself; the grader scores 10. Before the lab, read Unit 02 and take the pre-lab check on Canvas.</p>
+</div>
+<h4 id="the-six-messages">The six messages</h4>
+<p>Each message has at most one due date. The right answer for each is its final due date written as YYYY-MM-DD, or “none”. All dates are in 2027. The key is in the Lab 2 sheet, beside your runs.</p>
 <ol type="1">
-<li><strong>Part A: Predict (5 minutes).</strong> In the Lab 2 sheet, before running anything: for prompts A, B and C, how many of the 18 answers (6 messages, 3 seeds) will be the right date? Will the check step, D, fix more answers than it breaks? Your predictions lock when you start.</li>
-<li><strong>Part B: Three prompts (25 minutes).</strong> Load the preset "Lab 2: due dates". Run A (plain), B (constraint) and C (examples) at seeds 1, 2 and 3. For each run, enter two counts out of 6: the right date in any form, and the right date in the required form.</li>
-<li><strong>Part C: The self-check (15 minutes).</strong> Paste C's seed-1 answer into D and run D at seeds 1, 2 and 3. For each run and each message, mark kept, broke, fixed or missed. Name the message the check changed most, or say it changed nothing.</li>
-<li><strong>Part D: Reflection (150 to 250 words).</strong>
+<li>“Hi all, the lab report is due on March 3. Please submit on Canvas.”</li>
+<li>“Reminder: problem set 4 is due 3/10 at noon.”</li>
+<li>“Quick update on the essay: it was due Friday, March 5, but I’ve moved it to Monday, March 8.”</li>
+<li>“The guest lecture is on March 12, and your response paper on it is due the 19th.”</li>
+<li>“Thanks for a great discussion today. No new assignments this week.”</li>
+<li>“Group projects are due the 15th of March; the presentations are the week after.”</li>
+</ol>
+<h4 id="the-four-prompts">The four prompts</h4>
+<p>Use the preset “Lab 2: due dates”. It fixes the Small model, temperature 0.7, and seeds 1, 2 and 3. Each prompt is followed by the six messages, numbered.</p>
+<ul>
+<li><strong>A · Plain:</strong> “What is the due date in each of these messages?”</li>
+<li><strong>B · Constraint:</strong> “For each message, give the final due date as YYYY-MM-DD, or none if there is no due date. All dates are in 2027. Answer with a numbered list of dates only.”</li>
+<li><strong>C · Examples:</strong> B, plus two worked examples before the messages: “The quiz was set for April 2 but is now April 9.” → 2027-04-09; “See you at the review session on April 20!” → none.</li>
+<li><strong>D · Check:</strong> paste C’s seed-1 answer under the six messages, after this instruction: “Here are six messages and a draft list of their final due dates. Check each date against its message. If a date is wrong, correct it; if it is right, keep it. Give the final numbered list.”</li>
+</ul>
+<h4 id="part-a-predict-5-minutes">Part A: Predict (5 minutes)</h4>
+<p>On the Lab 2 sheet, before running anything: for A, B and C, how many of the 18 answers (6 messages at 3 seeds) will be the right date? And will D fix more answers than it breaks? The sheet locks your predictions, with the time, at your first run.</p>
+<h4 id="part-b-three-prompts-25-minutes">Part B: Three prompts (25 minutes)</h4>
+<p>Run A, B and C at seeds 1, 2 and 3: nine runs. For each run, enter two counts out of 6: <strong>right date</strong>, in any form, and <strong>right and in the required form</strong> (YYYY-MM-DD or “none”). The sheet then shows each prompt’s totals out of 18. Check them against your own counts.</p>
+<h4 id="part-c-the-self-check-15-minutes">Part C: The self-check (15 minutes)</h4>
+<p>Paste C’s seed-1 answer into D and run D at seeds 1, 2 and 3. For each run and each message, mark the outcome from Section 2.6: kept, broke, fixed or missed. Then name the message the check helped or hurt most, or say that it changed nothing.</p>
+<h4 id="part-d-reflection-150-to-250-words-after-the-lab">Part D: Reflection (150 to 250 words, after the lab)</h4>
 <ol type="1">
 <li>Which change helped most: the constraint (A to B) or the examples (B to C)? Cite your totals.</li>
-<li>Prompt C's examples were not about essays or lab reports at all. Why did they still change the answers?</li>
+<li>Prompt C’s examples were not about essays or lab reports at all. Why did they still change the answers? Use the word “conditioning” or explain the idea.</li>
 <li>Would you trust prompt C to pull due dates from 100 new messages for you? What would you need to see first?</li>
-</ol></li>
 </ol>
-<h4 id="submit">Submit</h4>
-<p>Submit the Lab 2 session in the workbench. Everything is in it: your predictions, your runs, your counts and your reflection. Nothing goes here, and nothing is printed.</p>
-<h4 id="how-it-is-graded">How it is graded</h4>
-<p>Every item is yes or no. The workbench scores its items as soon as you submit. A person scores the rest and writes your feedback within one week.</p>
-<table>
+<h4 id="how-lab-2-is-graded">How Lab 2 is graded</h4>
+<p>Every item is yes or no. Objectives are numbered as at the start of Unit 02. “Workbench” items are scored by the lab sheet’s own checks.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">#</th>
-<th style="text-align: left;">Item</th>
-<th style="text-align: left;">Objective</th>
-<th style="text-align: left;">R2</th>
-<th style="text-align: left;">Points</th>
-<th style="text-align: left;">Who checks</th>
+<th>#</th>
+<th>Item</th>
+<th>Objective</th>
+<th>R2</th>
+<th>Points</th>
+<th>Checked by</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Predictions entered before running</td>
-<td style="text-align: left;">6</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Workbench</td>
+<td>1</td>
+<td>Predictions locked before the first run</td>
+<td>6</td>
+<td></td>
+<td>1</td>
+<td>Workbench</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Nine Part B runs in the session</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Workbench</td>
+<td>2</td>
+<td>Nine Part B runs in the session</td>
+<td>2</td>
+<td></td>
+<td>1</td>
+<td>Workbench</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">3</td>
-<td style="text-align: left;">Part B counts entered for every run</td>
-<td style="text-align: left;">6</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Workbench</td>
+<td>3</td>
+<td>Part B counts entered for every run</td>
+<td>6</td>
+<td>R2</td>
+<td>2</td>
+<td>Workbench</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">Part B counts match the key applied to the runs</td>
-<td style="text-align: left;">6</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Workbench</td>
+<td>4</td>
+<td>Part B counts match the key applied to the runs</td>
+<td>6</td>
+<td>R2</td>
+<td>2</td>
+<td>Workbench</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">5</td>
-<td style="text-align: left;">Three Part C runs in the session, from C's seed-1 answer</td>
-<td style="text-align: left;">5</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Workbench</td>
+<td>5</td>
+<td>Three Part C runs in the session, from C’s seed-1 answer</td>
+<td>5</td>
+<td></td>
+<td>1</td>
+<td>Workbench</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">6</td>
-<td style="text-align: left;">Part C outcome marked for every message in every run</td>
-<td style="text-align: left;">5</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Workbench</td>
+<td>6</td>
+<td>Part C outcome marked for every message in every run</td>
+<td>5</td>
+<td>R2</td>
+<td>1</td>
+<td>Workbench</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">7</td>
-<td style="text-align: left;">Part C marks match the key</td>
-<td style="text-align: left;">5</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Workbench</td>
+<td>7</td>
+<td>Part C marks match the key</td>
+<td>5</td>
+<td>R2</td>
+<td>2</td>
+<td>Workbench</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">8</td>
-<td style="text-align: left;">Names the message the check helped or hurt most, or says it changed nothing</td>
-<td style="text-align: left;">5</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Grader</td>
+<td>8</td>
+<td>Names the message the check helped or hurt most, or says it changed nothing, with the run</td>
+<td>5</td>
+<td>R2</td>
+<td>2</td>
+<td>Grader</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">9</td>
-<td style="text-align: left;">Reflection Q1 picks the change that helped most, citing totals</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Grader</td>
+<td>9</td>
+<td>Reflection Q1 picks the change that helped most, citing totals out of 18</td>
+<td>2</td>
+<td>R2</td>
+<td>2</td>
+<td>Grader</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">10</td>
-<td style="text-align: left;">Reflection Q2 explains the examples as conditioning, not learning</td>
-<td style="text-align: left;">3</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Grader</td>
+<td>10</td>
+<td>Reflection Q2 explains the examples as conditioning, not learning</td>
+<td>3</td>
+<td></td>
+<td>2</td>
+<td>Grader</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">11</td>
-<td style="text-align: left;">Names the trap behind the most-missed message</td>
-<td style="text-align: left;">4</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Grader</td>
+<td>11</td>
+<td>Reflection Q2 or Q3 names the trap behind the most-missed message</td>
+<td>4</td>
+<td></td>
+<td>2</td>
+<td>Grader</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">12</td>
-<td style="text-align: left;">Reflection Q3 says what more evidence trust would need</td>
-<td style="text-align: left;">6</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Grader</td>
+<td>12</td>
+<td>Reflection Q3 says what more evidence trust would need</td>
+<td>6</td>
+<td>R2</td>
+<td>2</td>
+<td>Grader</td>
 </tr>
 </tbody>
 </table>
-<p>Objectives are numbered as on the Unit 02 page; R2 marks the items that count toward the course's R2 (Analytic Reasoning) requirement.</p>
-<h4 id="ai-use">AI use</h4>
-<p>In this lab the model interactions are the work. Write the counts and the reflection yourself; any other AI use must be disclosed, with the transcript, at the end of your submission.</p>
 <div class="unit-nav">
 <p><a href="../unit-01/index.html">← Unit 01: Seeing Past the Marketing</a> | <a href="index.html">This week</a> · <a href="reading.html">Reading</a> · <strong>Lab 2</strong> · <a href="portfolio-1.html">Portfolio 1</a></p>
 </div>
@@ -206,6 +233,6 @@
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="../../../../../assets/js/main.js?v=4"></script>
-<script src="../../../../../assets/js/units.js?v=1"></script>
+<script src="../../../../../assets/js/units.js?v=3"></script>
 </body>
 </html>

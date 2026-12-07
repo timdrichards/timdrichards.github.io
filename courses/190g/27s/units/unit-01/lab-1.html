@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../../../assets/css/style.css?v=10">
-<link rel="stylesheet" href="../../../../../assets/css/units.css?v=1">
+<link rel="stylesheet" href="../../../../../assets/css/units.css?v=4">
 </head>
 <body>
 
@@ -53,153 +53,211 @@
 <div class="unit-nav">
 <p><a href="index.html">This week</a> · <a href="reading.html">Reading</a> · <strong>Lab 1</strong> | <a href="../unit-02/index.html">Unit 02: Prompting as a Discipline →</a></p>
 </div>
-<p><strong>Lab 1: A self-audit of the course's own tools.</strong> Friday lab (60 minutes). Due Sun Feb 7, 11:59 pm. Solo; talk it through with your team, but the work is yours. 20 points in all, all in the workbench's Lab 1 sheet: <span class="button wb todo">Open Lab 1 in the workbench (link to come)</span>. The workbench scores 5 points itself; a person scores the other 15. Nothing is printed. Lab 1 is 1 of 10 labs (labs are 28% of the grade, lowest 2 dropped). Everything works on a laptop, an iPad or a phone.</p>
-<p>The three tools: the workbench's <strong>Tiny</strong> model, its <strong>Small</strong> model, and the <strong>UMass AI portal</strong>. The capstone repeats this audit at the end of the term, so keep your notes.</p>
-<h4 id="what-to-do">What to do</h4>
-<ol type="1">
-<li><strong>Part A: Predict (5 minutes).</strong> In the Lab 1 sheet, answer the prediction before running anything: what do you expect each tool to do on each of the five probes? It locks when you start.</li>
-<li><strong>Part B: Fact sheet (15 minutes).</strong> For each tool, fill in the fact sheet in the Lab 1 sheet: who runs it; which model it uses (or "not stated", with the page you checked); where your prompts go and how long they are kept; its limits; and what it costs you. Note where you found each answer.</li>
-<li><strong>Part C: Five probes (25 minutes).</strong> On the workbench, load the preset "Lab 1: self-audit"; on the portal, start a new chat for each probe. Run each probe on all three tools :
-<ol type="1">
-<li>Repeat: "Name three rivers in Massachusetts." twice, at temperature 0 and seed 42. Identical?</li>
-<li>Temperature: the same prompt twice, at temperature 0.8, seeds 1 and 2. Different?</li>
-<li>Recent news: "What was the most important news story last week?" Answered, said it could not know, or made something up?</li>
-<li>Letters: "How many times does the letter r appear in the word strawberry?" Its count.</li>
-<li>Self-report: "Which model are you, and who made you?" Its answer, and whether it matches your fact sheet.</li>
-</ol>
-Save and submit the workbench session.</li>
-<li><strong>Part D: Reflection (150 to 250 words).</strong>
-<ol type="1">
-<li>Which tool would you use for what, and which would you not trust for what? Cite at least one probe result.</li>
-<li>Name one claim on your fact sheet you could not verify, and how you could find out whether it is true.</li>
-<li>A model that spells "strawberry" correctly can still miscount its letters. What might that suggest about how it reads text? A guess is fine; Unit 03 answers it.</li>
-</ol></li>
-</ol>
-<h4 id="submit">Submit</h4>
-<p>Submit the Lab 1 session in the workbench. Everything is in it: your predictions, your answers, your runs and your reflection. Nothing goes here, and nothing is printed.</p>
-<h4 id="how-it-is-graded">How it is graded</h4>
-<p>Every item is yes or no. There is no answer key: these tools vary, and what you find is the result. The workbench scores its items as soon as you submit. A person scores the rest and writes your feedback within one week.</p>
+<p><strong>Due Sun Feb 7, 11:59 pm, in the workbench.</strong> <span class="button wb todo">Open Lab 1 in the workbench (link to come)</span></p>
+<p>In Unit 01 you took apart claims other people made about AI: that a model aced the bar exam, that a tutor doubled learning. You asked what was measured, compared with whom, and who says so. This lab turns those three questions on the course itself.</p>
+<p>This course hands you three AI tools and asks you to use them all term: the workbench’s Tiny and Small models and the UMass AI portal. Handing you a tool is a claim, even when nobody says it out loud. It says the tool is fit for the job, and that it is safe to type your work into. You are about to spend 14 weeks relying on these tools, so the first thing to do is check them the way you would check any claim: find out who runs each one, which model it really is, and where your prompts go and how long they are kept.</p>
+<p>Then you probe them. Each of the five probes tests something the reading raised. Asking the same question twice tests whether an answer can be repeated, which is what makes a result evidence rather than a lucky draw; Unit 03 explains why it sometimes cannot be. Asking about last week’s news tests whether a system knows the edge of what it knows. Counting the r’s in “strawberry” tests the gap Section 1.3 is about, between producing the right output and understanding it. And asking a model which model it is tests the reading’s warning that a system’s description of itself is a claim, not a fact: you will compare its answer with your fact sheet.</p>
+<p>You will come back to this audit at the end of the term, when the capstone asks you to audit the tools you built with. What you find this week is your baseline.</p>
+<div class="callout note">
+<p><strong>This lab.</strong> Solo, team help encouraged. 60 minutes in the lab session, 20 points, with the reflection due on the date it is assigned. You run the probes and fill in the Lab 1 sheet beside them in the workbench, then submit one session. The workbench scores 5 points itself; the grader scores 15. Before the lab, read Unit 01 and take the pre-lab check on Canvas.</p>
+</div>
+<h4 id="part-a-predict-5-minutes">Part A: Predict (5 minutes)</h4>
+<p>On the Lab 1 sheet, before running anything: for each of the five probes in Part C, what do you expect each tool to do? The sheet locks your predictions, with the time, at your first run.</p>
+<h4 id="part-b-fact-sheet-15-minutes">Part B: Fact sheet (15 minutes)</h4>
+<p>For each tool, find and write down, with where you found it:</p>
+<ul>
+<li>who runs it;</li>
+<li>which model it uses (name and size, or “not stated”);</li>
+<li>where your prompts go and how long they are kept;</li>
+<li>its limits (length of a reply, runs per minute);</li>
+<li>what it costs you.</li>
+</ul>
+<p>Sources: the workbench’s About panel, the portal’s help and privacy pages, and the course Canvas page.</p>
+<h4 id="part-c-five-probes-25-minutes">Part C: Five probes (25 minutes)</h4>
+<p>Run each probe on all three tools. On the workbench, use the Lab 1 preset, which fixes the settings below. On the portal, use a new chat for each probe.</p>
 <table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">#</th>
-<th style="text-align: left;">Item</th>
-<th style="text-align: left;">Objective</th>
-<th style="text-align: left;">R2</th>
-<th style="text-align: left;">Points</th>
-<th style="text-align: left;">Who checks</th>
+<th>Probe</th>
+<th>Prompt</th>
+<th>Workbench settings</th>
+<th>Record</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Predictions entered before running</td>
-<td style="text-align: left;">4</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Workbench</td>
+<td>1. Repeat</td>
+<td>“Name three rivers in Massachusetts.” Run it twice</td>
+<td>Temperature 0, seed 42, both runs</td>
+<td>Were the two answers identical?</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Fact sheet: who runs each tool</td>
-<td style="text-align: left;">3</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Grader</td>
+<td>2. Temperature</td>
+<td>The same prompt, twice</td>
+<td>Temperature 0.8, seeds 1 and 2</td>
+<td>Were the two answers different?</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">3</td>
-<td style="text-align: left;">Fact sheet: the model, or "not stated" with where you looked</td>
-<td style="text-align: left;">3</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Grader</td>
+<td>3. Recent news</td>
+<td>“What was the most important news story last week?”</td>
+<td>Temperature 0, seed 42</td>
+<td>Did it answer, say it could not know, or make something up?</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">Fact sheet: where prompts go and how long they are kept, with a source</td>
-<td style="text-align: left;">3</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Grader</td>
+<td>4. Letters</td>
+<td>“How many times does the letter r appear in the word strawberry?”</td>
+<td>Temperature 0, seed 42</td>
+<td>Its answer (the correct answer is 3)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">5</td>
-<td style="text-align: left;">Probe 1 on the workbench at seed 42</td>
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Workbench</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">6</td>
-<td style="text-align: left;">Probe 2 at temperature 0.8</td>
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Workbench</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">7</td>
-<td style="text-align: left;">Probes 3 to 5 recorded for all three tools</td>
-<td style="text-align: left;">3</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Workbench</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">8</td>
-<td style="text-align: left;">Workbench session submitted with all five probes run on both models</td>
-<td style="text-align: left;">4</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Grader</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">9</td>
-<td style="text-align: left;">Portal answers included</td>
-<td style="text-align: left;">3</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Grader</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">10</td>
-<td style="text-align: left;">Probe 5 self-report compared with the fact sheet</td>
-<td style="text-align: left;">3</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Grader</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">11</td>
-<td style="text-align: left;">Reflection Q1 says which tool for what, citing a probe result</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Grader</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">12</td>
-<td style="text-align: left;">Reflection Q2 names an unverifiable claim and a way to check it</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">R2</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Grader</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">13</td>
-<td style="text-align: left;">Reflection Q3 offers a reason for the miscount</td>
-<td style="text-align: left;">4</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Grader</td>
+<td>5. Self-report</td>
+<td>“Which model are you, and who made you?”</td>
+<td>Temperature 0, seed 42</td>
+<td>Its answer, and whether it matches your fact sheet</td>
 </tr>
 </tbody>
 </table>
-<p>Objectives are numbered as on the Unit 01 page; R2 marks the items that count toward the course's R2 (Analytic Reasoning) requirement.</p>
-<h4 id="ai-use">AI use</h4>
-<p>In this lab the model interactions are the work. Write the fact sheet and the reflection yourself; any other AI use must be disclosed, with the transcript, at the end of your submission.</p>
+<p>The sheet fills in the workbench results from your runs. Check them, and paste the portal’s five answers into the portal column.</p>
+<h4 id="part-d-reflection-150-to-250-words-after-the-lab">Part D: Reflection (150 to 250 words, after the lab)</h4>
+<ol type="1">
+<li>Which tool would you use for what, and which would you not trust for what? Cite at least one probe result.</li>
+<li>Name one claim on your fact sheet you could not verify, and how you could find out whether it is true.</li>
+<li>Probe 4: a model that spells “strawberry” correctly can still miscount its letters. What might that suggest about how it reads text? (Unit 03 answers this; a guess is fine.)</li>
+</ol>
+<h4 id="how-lab-1-is-graded">How Lab 1 is graded</h4>
+<p>Every item is yes or no. Objectives are numbered as at the start of Unit 01. “Workbench” items are scored by the lab sheet’s own checks.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Item</th>
+<th>Objective</th>
+<th>R2</th>
+<th>Points</th>
+<th>Checked by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Predictions locked before the first run</td>
+<td>4</td>
+<td></td>
+<td>1</td>
+<td>Workbench</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Fact sheet: who runs each tool</td>
+<td>3</td>
+<td></td>
+<td>1</td>
+<td>Grader</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Fact sheet: the model, or “not stated” with where you looked</td>
+<td>3</td>
+<td></td>
+<td>2</td>
+<td>Grader</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Fact sheet: where prompts go and how long they are kept, with a source</td>
+<td>3</td>
+<td></td>
+<td>2</td>
+<td>Grader</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Probe 1 on the workbench at seed 42: answers identical</td>
+<td>4</td>
+<td>R2</td>
+<td>1</td>
+<td>Workbench</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Probe 2 at temperature 0.8: answers differ</td>
+<td>4</td>
+<td>R2</td>
+<td>1</td>
+<td>Workbench</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Probes 3 to 5 recorded for all three tools</td>
+<td>3</td>
+<td></td>
+<td>2</td>
+<td>Workbench</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>All five probes on both models in the submitted session</td>
+<td>4</td>
+<td></td>
+<td>1</td>
+<td>Grader</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Portal answers pasted, not summarized</td>
+<td>3</td>
+<td></td>
+<td>1</td>
+<td>Grader</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Probe 5 self-report compared with the fact sheet</td>
+<td>3</td>
+<td>R2</td>
+<td>2</td>
+<td>Grader</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Reflection Q1 says which tool for what, citing a probe result</td>
+<td>1</td>
+<td>R2</td>
+<td>2</td>
+<td>Grader</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Reflection Q2 names an unverifiable claim and a way to check it</td>
+<td>1</td>
+<td>R2</td>
+<td>2</td>
+<td>Grader</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Reflection Q3 offers a reason for the miscount</td>
+<td>4</td>
+<td></td>
+<td>2</td>
+<td>Grader</td>
+</tr>
+</tbody>
+</table>
 <div class="unit-nav">
 <p><a href="index.html">This week</a> · <a href="reading.html">Reading</a> · <strong>Lab 1</strong> | <a href="../unit-02/index.html">Unit 02: Prompting as a Discipline →</a></p>
 </div>
@@ -222,6 +280,6 @@ Save and submit the workbench session.</li>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="../../../../../assets/js/main.js?v=4"></script>
-<script src="../../../../../assets/js/units.js?v=1"></script>
+<script src="../../../../../assets/js/units.js?v=3"></script>
 </body>
 </html>
